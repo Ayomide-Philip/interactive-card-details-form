@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import { useState } from "react";
 import CardDetails from "./cardDetails";
 import CardNumber from "./cardNumber";
@@ -6,8 +5,34 @@ import CardName from "./userName";
 
 export default function Form({ setCardDetails, userCardDetails }) {
   const [formSubmited, setFormSubmited] = useState(true);
+  const {
+    name,
+    number,
+    expiringDate: { month, year },
+    cvv,
+  } = userCardDetails;
   function handleSubmit(e) {
     e.preventDefault();
+    if (name.trim() == "") {
+      return setFormSubmited(false);
+    }
+    if (number.length !== 16 || !Number(number)) {
+      return setFormSubmited(false);
+    }
+    if (!Number(number)) {
+      return setFormSubmited(false);
+    }
+    if (!month || month > 12) {
+      return setFormSubmited(false);
+    }
+    if (!year || year > 99) {
+      return setFormSubmited(false);
+    }
+    if (!cvv || cvv > 999) {
+      return setFormSubmited(false);
+    }
+
+    return setFormSubmited(true);
   }
   return (
     <div className={`w-full flex items-center  mt-20 md:mt-0 p-5`}>
@@ -24,15 +49,17 @@ export default function Form({ setCardDetails, userCardDetails }) {
           </button>
         </form>
       ) : (
-        <div className="flex flex-col gap-3 w-md justify-center items-center">
-          <img src="/images/icon-complete.svg" alt="" className="h-15 w-15" />
-          <h1 className="text-3xl text-[hsl(278,68%,11%)] font-semibold">
-            Thank You
-          </h1>
-          <p className="font-light">We have added your card details</p>
+        <div className="flex flex-col gap-3 w-full">
+          <div className="flex flex-col items-center">
+            <img src="/images/icon-complete.svg" alt="" className="h-15 w-15" />
+            <h1 className="text-3xl text-[hsl(278,68%,11%)] font-[600]">
+              Thank You
+            </h1>
+            <p className="font-light">We have added your card details</p>
+          </div>
           <button
             type="button"
-            className="bg-[hsl(278,68%,11%)] p-3 rounded-xl w-sm text-white cursor-pointer"
+            className="bg-[hsl(278,68%,11%)] p-3 rounded-xl  text-white cursor-pointer"
           >
             Continue
           </button>
