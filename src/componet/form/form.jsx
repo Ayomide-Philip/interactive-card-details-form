@@ -8,7 +8,7 @@ export default function Form({ setCardDetails }) {
       <form action="#" className="flex flex-col gap-3 w-md">
         <CardName setCardDetails={setCardDetails} />
         <CardNumber setCardDetails={setCardDetails} />
-        <CardDetails />
+        <CardDetails setCardDetails={setCardDetails} />
       </form>
     </div>
   );
