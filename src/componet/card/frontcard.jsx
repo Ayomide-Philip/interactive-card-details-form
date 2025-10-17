@@ -9,9 +9,18 @@ export default function FrontCard() {
         alt="card front"
         className="rounded-xl object-cover w-full"
       />
-      <div className="absolute flex justify-between flex-col top-0 p-3 h-full">
-        <h1>Hello World</h1>
-        <h1>Hello World</h1>
+      <div className="absolute flex justify-between flex-col top-0 p-3 h-full w-full">
+        <div className="flex gap-5 items-center">
+          <div className="bg-white rounded-full h-10 w-10"></div>
+          <div className="border-1 border-white rounded-full h-5 w-5"></div>
+        </div>
+        <div className="w-full">
+          <p>0000 0000 0000 0000</p>
+          <div className="flex justify-between">
+            <p>Areo Ayomide Philip</p>
+            <p>00/00</p>
+          </div>
+        </div>
       </div>
     </div>
   );
