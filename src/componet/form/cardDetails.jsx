@@ -27,11 +27,9 @@ export default function CardDetails() {
             type="number"
             className="border-1 rounded-xl p-2 px-3 w-full border-[hsl(270,3%,87%)] tracking-widest"
             placeholder="e.g 123"
-            min={0}
-            max={999}
           />
         </div>
       </div>
     </div>
-);
+  );
 }

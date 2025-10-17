@@ -1,7 +1,8 @@
 import BackCard from "./card/backcard";
 import FrontCard from "./card/frontcard";
 
-export default function CardImage() {
+export default function CardImage({ cardDetails }) {
+  console.log(cardDetails);
   return (
     <>
       <div className="flex relative w-full items-center">
