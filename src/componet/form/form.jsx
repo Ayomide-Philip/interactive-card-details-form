@@ -1,10 +1,12 @@
+/* eslint-disable no-unused-vars */
 import { useState } from "react";
 import CardDetails from "./cardDetails";
 import CardNumber from "./cardNumber";
 import CardName from "./userName";
 
 export default function Form({ setCardDetails, userCardDetails }) {
-  const [formSubmited, setFormSubmited] = useState(true);
+  const [formSubmited, setFormSubmited] = useState(false);
+  const [error, setError] = useState({ type: "", message: "" });
   const {
     name,
     number,
@@ -13,9 +15,23 @@ export default function Form({ setCardDetails, userCardDetails }) {
   } = userCardDetails;
   function handleSubmit(e) {
     e.preventDefault();
-    if (name.trim() == "") {
+    // if (name.trim() == "") {
+    //   setError(() => ({ type: "name", message: "Field can't be blank" }));
+    //   return setFormSubmited(false);
+    // }
+
+    if (number.length !== 16) {
+      setError(() => ({
+        type: "number",
+        message: `It shouldnt be ${
+          number.length < 16
+            ? `less than 16 remaining ${16 - number.length}`
+            : `more than 16 remaining ${number.length - 16}`
+        }`,
+      }));
       return setFormSubmited(false);
     }
+
     if (number.length !== 16 || !Number(number)) {
       return setFormSubmited(false);
     }
@@ -38,8 +54,8 @@ export default function Form({ setCardDetails, userCardDetails }) {
     <div className={`w-full flex items-center  mt-20 md:mt-0 p-5`}>
       {!formSubmited ? (
         <form className="flex flex-col gap-3 w-md" onSubmit={handleSubmit}>
-          <CardName setCardDetails={setCardDetails} />
-          <CardNumber setCardDetails={setCardDetails} />
+          <CardName setCardDetails={setCardDetails} error={error} />
+          <CardNumber setCardDetails={setCardDetails} error={error} />
           <CardDetails setCardDetails={setCardDetails} />
           <button
             type="submit"

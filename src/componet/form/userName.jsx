@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export default function CardName({ setCardDetails }) {
+export default function CardName({ setCardDetails, error }) {
   const [name, setName] = useState("");
 
   useEffect(() => {
@@ -24,6 +24,11 @@ export default function CardName({ setCardDetails }) {
           setName(e.target.value);
         }}
       />
+      {error.type == "name" && (
+        <div className="text-[hsl(0,100%,66%)] font-bold text-sm">
+          {error.message}
+        </div>
+      )}
     </div>
   );
 }
