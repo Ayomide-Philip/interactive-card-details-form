@@ -1,4 +1,9 @@
 export default function FrontCard({ cardDetails }) {
+  const {
+    name,
+    number,
+    expiringDate: { month, year },
+  } = cardDetails;
   return (
     <div
       className="absolute md:left-15 md:top-2/12 w-[300px] transform md:transition-none -translate-x-1/2 md:translate-0 left-5/12 top-[300px] z-10
@@ -16,13 +21,15 @@ export default function FrontCard({ cardDetails }) {
         </div>
         <div className="w-full text-white gap-4 flex flex-col">
           <p className="text-center text-2xl md:text-3xl tracking-widest font-semibold">
-            0000000000000000
+            {number == 0 || number == "" ? " 0000000000000000" : number}
           </p>
           <div className="flex justify-between">
             <p className="uppercase font-semibold">
-              {cardDetails?.name !== "" ? cardDetails?.name : "Jane Appleseed"}
+              {name !== "" ? name : "Jane Appleseed"}
             </p>
-            <p className="font-bold">00/00</p>
+            <p className="font-bold">
+              {month == 0 ? `00` : month}/{year == 0 ? `00` : year}
+            </p>
           </div>
         </div>
       </div>
