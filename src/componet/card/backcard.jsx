@@ -9,6 +9,9 @@ export default function BackCard() {
         alt="card back"
         className="rounded-xl object-cover w-full"
       />
+      <p className="absolute top-17 right-8 md:top-24 md:right-10 text-[white] font-semibold">
+        000
+      </p>
     </div>
   );
 }
