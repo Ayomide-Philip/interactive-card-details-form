@@ -7,8 +7,12 @@ export default function FrontCard() {
       <img
         src="/images/bg-card-front.png"
         alt="card front"
-        className="rounded-xl object-cover w-full relative"
+        className="rounded-xl object-cover w-full"
       />
+      <div className="absolute flex justify-between flex-col top-0 p-3 h-full">
+        <h1>Hello World</h1>
+        <h1>Hello World</h1>
+      </div>
     </div>
   );
 }
