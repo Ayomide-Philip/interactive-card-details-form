@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+/* Hide the arrows (spinners) on number inputs */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* For Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
+}
