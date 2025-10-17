@@ -7,7 +7,7 @@ export default function FrontCard() {
       <img
         src="/images/bg-card-front.png"
         alt="card front"
-        className="rounded-xl object-cover w-full"
+        className="rounded-xl object-cover w-full relative"
       />
     </div>
   );
