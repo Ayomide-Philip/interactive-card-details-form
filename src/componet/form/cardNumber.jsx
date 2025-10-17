@@ -7,7 +7,7 @@ export default function CardNumber({ setCardDetails }) {
     message: "",
   });
   useEffect(() => {
-    setCardDetails((prev) => ({ ...prev, userNumber }));
+    setCardDetails((prev) => ({ ...prev, number: userNumber }));
   }, [setCardDetails, userNumber]);
   return (
     <div className="flex flex-col gap-2">
