@@ -1,4 +1,4 @@
-export default function FrontCard() {
+export default function FrontCard({ cardDetails }) {
   return (
     <div
       className="absolute md:left-15 md:top-2/12 w-[300px] transform md:transition-none -translate-x-1/2 md:translate-0 left-5/12 top-[300px] z-10
@@ -19,7 +19,9 @@ export default function FrontCard() {
             0000000000000000
           </p>
           <div className="flex justify-between">
-            <p className="uppercase font-semibold">Areo Ayomide Philip</p>
+            <p className="uppercase font-semibold">
+              {cardDetails?.name !== "" ? cardDetails?.name : "Jane Appleseed"}
+            </p>
             <p className="font-bold">00/00</p>
           </div>
         </div>

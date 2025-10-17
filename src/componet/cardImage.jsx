@@ -2,7 +2,6 @@ import BackCard from "./card/backcard";
 import FrontCard from "./card/frontcard";
 
 export default function CardImage({ cardDetails }) {
-  console.log(cardDetails);
   return (
     <>
       <div className="flex relative w-full items-center">
@@ -12,7 +11,7 @@ export default function CardImage({ cardDetails }) {
           className="object-cover h-[400px] md:h-full w-full md:max-w-[350px]"
         />
       </div>
-      <FrontCard />
+      <FrontCard cardDetails={cardDetails} />
       <BackCard />
     </>
   );
