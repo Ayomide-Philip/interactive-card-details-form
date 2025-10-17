@@ -1,8 +1,12 @@
+import CardImage from "./componet/cardImage";
+
 export default function App() {
   return (
-    <>
-      <h1 className="text-4xl">Hello World</h1>
-    </>
+    <div className="flex flex-col md:flex-row md:h-[100vh]">
+      <CardImage />
+      <div className="w-full">
+        <h1>Hello World</h1>
+      </div>
+    </div>
   );
 }
-
