@@ -1,11 +1,4 @@
-export default function ExpiringDate({
-  setMonth,
-  month,
-  setMonthError,
-  setYear,
-  year,
-  monthError,
-}) {
+export default function ExpiringDate({ setMonth, setYear, error }) {
   return (
     <div className="flex flex-col gap-3">
       <label htmlFor="date" className="font-semibold uppercase text-sm">
@@ -21,24 +14,6 @@ export default function ExpiringDate({
           onChange={(e) => {
             setMonth(e.target.value);
           }}
-          onBlur={() => {
-            if (month == "") {
-              return setMonthError(() => ({
-                success: true,
-                message: "Can't be blank",
-              }));
-            }
-            if (month > 12) {
-              return setMonthError(() => ({
-                success: true,
-                message: "Month cant Pass 12",
-              }));
-            }
-            return setMonthError(() => ({
-              success: false,
-              message: "",
-            }));
-          }}
         />
         <input
           type="number"
@@ -47,31 +22,14 @@ export default function ExpiringDate({
           onChange={(e) => {
             setYear(e.target.value);
           }}
-          onBlur={() => {
-            if (year == "") {
-              return setMonthError(() => ({
-                success: true,
-                message: "Can't be blank",
-              }));
-            }
-            if (year > 99) {
-              return setMonthError(() => ({
-                success: true,
-                message: "Year can't Pass 99",
-              }));
-            }
-            return setMonthError(() => ({
-              success: false,
-              message: "",
-            }));
-          }}
         />
       </div>
-      {monthError.success && (
-        <div className="text-[hsl(0,100%,66%)] font-bold text-sm">
-          {monthError.message}
-        </div>
-      )}
+      {error.type == "month" ||
+        (error.type == "year" && (
+          <div className="text-[hsl(0,100%,66%)] font-bold text-sm">
+            {error.message}
+          </div>
+        ))}
     </div>
   );
 }

@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import ExpiringDate from "./expiringDate";
 
-export default function CardDetails({ setCardDetails }) {
+export default function CardDetails({ setCardDetails, error }) {
   const [month, setMonth] = useState(0);
   const [year, setYear] = useState(0);
   const [cvv, setCvv] = useState(0);
-  const [monthError, setMonthError] = useState({ success: false, message: "" });
   const [cvvError, setCvvError] = useState({ success: false, message: "" });
   useEffect(() => {
     setCardDetails((prev) => ({
@@ -20,14 +19,7 @@ export default function CardDetails({ setCardDetails }) {
 
   return (
     <div className="grid grid-cols-2 gap-4">
-      <ExpiringDate
-        setMonth={setMonth}
-        setYear={setYear}
-        monthError={monthError}
-        setMonthError={setMonthError}
-        year={year}
-        month={month}
-      />
+      <ExpiringDate setMonth={setMonth} setYear={setYear} error={error} />
       <div className="flex flex-col gap-3">
         <label htmlFor="cvv" className="font-semibold uppercase text-sm">
           CVV

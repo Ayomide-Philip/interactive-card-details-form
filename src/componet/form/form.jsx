@@ -39,21 +39,41 @@ export default function Form({ setCardDetails, userCardDetails }) {
     //   }));
     //   return;
     // }
-    // if (number.length !== 16 || !Number(number)) {
-    //   return setFormSubmited(false);
+
+    // if (!month) {
+    //   setError(() => ({
+    //     type: "month",
+    //     message: "Field can't be blank",
+    //   }));
+    //   return;
     // }
-    // if (!Number(number)) {
-    //   return setFormSubmited(false);
+
+    // if (month > 12) {
+    //   setError(() => ({
+    //     type: "month",
+    //     message: "Invalid Month",
+    //   }));
     // }
-    // if (!month || month > 12) {
-    //   return setFormSubmited(false);
+
+    // if (!year) {
+    //   setError(() => ({ type: "year", message: "Field can't be blank" }));
+    //   return;
     // }
-    // if (!year || year > 99) {
-    //   return setFormSubmited(false);
+
+    // if (year > 99) {
+    //   setError(() => ({
+    //     type: "year",
+    //     message: "Invalid Year",
+    //   }));
     // }
-    // if (!cvv || cvv > 999) {
-    //   return setFormSubmited(false);
-    // }
+
+    if (!cvv) {
+      setError(() => ({ type: "cvv", message: "Field cant be empty" }));
+    }
+
+    if (!cvv || cvv > 999) {
+      return setFormSubmited(false);
+    }
 
     return setFormSubmited(true);
   }
@@ -63,7 +83,7 @@ export default function Form({ setCardDetails, userCardDetails }) {
         <form className="flex flex-col gap-3 w-md" onSubmit={handleSubmit}>
           <CardName setCardDetails={setCardDetails} error={error} />
           <CardNumber setCardDetails={setCardDetails} error={error} />
-          <CardDetails setCardDetails={setCardDetails} />
+          <CardDetails setCardDetails={setCardDetails} error={error} />
           <button
             type="submit"
             className="bg-[hsl(278,68%,11%)] p-3 rounded-xl text-white cursor-pointer"
