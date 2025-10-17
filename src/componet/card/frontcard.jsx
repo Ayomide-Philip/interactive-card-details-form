@@ -10,15 +10,17 @@ export default function FrontCard() {
         className="rounded-xl object-cover w-full"
       />
       <div className="absolute flex justify-between flex-col top-0 p-3 h-full w-full">
-        <div className="flex gap-5 items-center">
+        <div className="flex gap-3 items-center">
           <div className="bg-white rounded-full h-10 w-10"></div>
           <div className="border-1 border-white rounded-full h-5 w-5"></div>
         </div>
-        <div className="w-full">
-          <p>0000 0000 0000 0000</p>
+        <div className="w-full text-white gap-4 flex flex-col">
+          <p className="text-center text-2xl md:text-3xl tracking-widest font-semibold">
+            0000000000000000
+          </p>
           <div className="flex justify-between">
-            <p>Areo Ayomide Philip</p>
-            <p>00/00</p>
+            <p className="uppercase font-semibold">Areo Ayomide Philip</p>
+            <p className="font-bold">00/00</p>
           </div>
         </div>
       </div>
