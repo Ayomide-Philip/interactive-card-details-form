@@ -9,6 +9,12 @@ export default function Form({ setCardDetails }) {
         <CardName setCardDetails={setCardDetails} />
         <CardNumber setCardDetails={setCardDetails} />
         <CardDetails setCardDetails={setCardDetails} />
+        <button
+          type="submit"
+          className="bg-[hsl(278,68%,11%)] p-3 rounded-xl text-white"
+        >
+          Confirm
+        </button>
       </form>
     </div>
   );
