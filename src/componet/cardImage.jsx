@@ -12,7 +12,7 @@ export default function CardImage({ cardDetails }) {
         />
       </div>
       <FrontCard cardDetails={cardDetails} />
-      <BackCard />
+      <BackCard cardDetails={cardDetails} />
     </>
   );
 }
