@@ -4,6 +4,8 @@ export default function CardDetails({ setCardDetails }) {
   const [month, setMonth] = useState(0);
   const [year, setYear] = useState(0);
   const [cvv, setCvv] = useState(0);
+  const [monthError, setMonthError] = useState({ success: false, message: "" });
+
   useEffect(() => {
     setCardDetails((prev) => ({
       ...prev,
@@ -14,6 +16,7 @@ export default function CardDetails({ setCardDetails }) {
       cvv,
     }));
   }, [month, setCardDetails, year, cvv]);
+
   return (
     <div className="grid grid-cols-2 gap-4">
       <div className="flex flex-col gap-3">
