@@ -17,36 +17,43 @@ export default function Form({ setCardDetails, userCardDetails }) {
     e.preventDefault();
     // if (name.trim() == "") {
     //   setError(() => ({ type: "name", message: "Field can't be blank" }));
-    //   return setFormSubmited(false);
+    //   return;
     // }
 
-    if (number.length !== 16) {
-      setError(() => ({
-        type: "number",
-        message: `It shouldnt be ${
-          number.length < 16
-            ? `less than 16 remaining ${16 - number.length}`
-            : `more than 16 remaining ${number.length - 16}`
-        }`,
-      }));
-      return setFormSubmited(false);
-    }
+    // if (number.length !== 16) {
+    //   setError(() => ({
+    //     type: "number",
+    //     message: `It shouldnt be ${
+    //       number.length < 16
+    //         ? `less than 16 remaining ${16 - number.length}`
+    //         : `more than 16 remaining ${number.length - 16}`
+    //     }`,
+    //   }));
+    //   return;
+    // }
 
-    if (number.length !== 16 || !Number(number)) {
-      return setFormSubmited(false);
-    }
-    if (!Number(number)) {
-      return setFormSubmited(false);
-    }
-    if (!month || month > 12) {
-      return setFormSubmited(false);
-    }
-    if (!year || year > 99) {
-      return setFormSubmited(false);
-    }
-    if (!cvv || cvv > 999) {
-      return setFormSubmited(false);
-    }
+    // if (!Number(number)) {
+    //   setError(() => ({
+    //     type: "number",
+    //     message: "Wrong Format, Number only",
+    //   }));
+    //   return;
+    // }
+    // if (number.length !== 16 || !Number(number)) {
+    //   return setFormSubmited(false);
+    // }
+    // if (!Number(number)) {
+    //   return setFormSubmited(false);
+    // }
+    // if (!month || month > 12) {
+    //   return setFormSubmited(false);
+    // }
+    // if (!year || year > 99) {
+    //   return setFormSubmited(false);
+    // }
+    // if (!cvv || cvv > 999) {
+    //   return setFormSubmited(false);
+    // }
 
     return setFormSubmited(true);
   }
