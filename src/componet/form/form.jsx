@@ -1,24 +1,43 @@
+/* eslint-disable no-unused-vars */
+import { useState } from "react";
 import CardDetails from "./cardDetails";
 import CardNumber from "./cardNumber";
 import CardName from "./userName";
 
-export default function Form({ setCardDetails }) {
+export default function Form({ setCardDetails, userCardDetails }) {
+  const [formSubmited, setFormSubmited] = useState(true);
   function handleSubmit(e) {
     e.preventDefault();
   }
   return (
-    <div className="w-full flex items-center mt-20 md:mt-0 p-5">
-      <form className="flex flex-col gap-3 w-md" onSubmit={handleSubmit}>
-        <CardName setCardDetails={setCardDetails} />
-        <CardNumber setCardDetails={setCardDetails} />
-        <CardDetails setCardDetails={setCardDetails} />
-        <button
-          type="submit"
-          className="bg-[hsl(278,68%,11%)] p-3 rounded-xl text-white cursor-pointer"
-        >
-          Confirm
-        </button>
-      </form>
+    <div className={`w-full flex items-center  mt-20 md:mt-0 p-5`}>
+      {!formSubmited ? (
+        <form className="flex flex-col gap-3 w-md" onSubmit={handleSubmit}>
+          <CardName setCardDetails={setCardDetails} />
+          <CardNumber setCardDetails={setCardDetails} />
+          <CardDetails setCardDetails={setCardDetails} />
+          <button
+            type="submit"
+            className="bg-[hsl(278,68%,11%)] p-3 rounded-xl text-white cursor-pointer"
+          >
+            Confirm
+          </button>
+        </form>
+      ) : (
+        <div className="flex flex-col gap-3 w-md justify-center items-center">
+          <img src="/images/icon-complete.svg" alt="" className="h-15 w-15" />
+          <h1 className="text-3xl text-[hsl(278,68%,11%)] font-semibold">
+            Thank You
+          </h1>
+          <p className="font-light">We have added your card details</p>
+          <button
+            type="button"
+            className="bg-[hsl(278,68%,11%)] p-3 rounded-xl w-sm text-white cursor-pointer"
+          >
+            Continue
+          </button>
+        </div>
+      )}
     </div>
   );
 }

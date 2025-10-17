@@ -15,7 +15,7 @@ export default function App() {
   return (
     <div className="flex flex-col md:flex-row md:h-[100vh]">
       <CardImage cardDetails={cardDetails} />
-      <Form useCardDetails={cardDetails} setCardDetails={setCardDetails} />
+      <Form userCardDetails={cardDetails} setCardDetails={setCardDetails} />
     </div>
   );
 }
