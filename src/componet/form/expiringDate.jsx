@@ -24,12 +24,16 @@ export default function ExpiringDate({ setMonth, setYear, error }) {
           }}
         />
       </div>
-      {error.type == "month" ||
-        (error.type == "year" && (
-          <div className="text-[hsl(0,100%,66%)] font-bold text-sm">
-            {error.message}
-          </div>
-        ))}
+      {error.type == "month" && (
+        <div className="text-[hsl(0,100%,66%)] font-bold text-sm">
+          {error.message}
+        </div>
+      )}
+      {error.type == "year" && (
+        <div className="text-[hsl(0,100%,66%)] font-bold text-sm">
+          {error.message}
+        </div>
+      )}
     </div>
   );
 }

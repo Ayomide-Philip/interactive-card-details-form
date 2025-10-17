@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import { useState } from "react";
 import CardDetails from "./cardDetails";
 import CardNumber from "./cardNumber";
@@ -15,64 +14,73 @@ export default function Form({ setCardDetails, userCardDetails }) {
   } = userCardDetails;
   function handleSubmit(e) {
     e.preventDefault();
-    // if (name.trim() == "") {
-    //   setError(() => ({ type: "name", message: "Field can't be blank" }));
-    //   return;
-    // }
+    if (name.trim() == "") {
+      setError(() => ({ type: "name", message: "Field can't be blank" }));
+      return;
+    }
 
-    // if (number.length !== 16) {
-    //   setError(() => ({
-    //     type: "number",
-    //     message: `It shouldnt be ${
-    //       number.length < 16
-    //         ? `less than 16 remaining ${16 - number.length}`
-    //         : `more than 16 remaining ${number.length - 16}`
-    //     }`,
-    //   }));
-    //   return;
-    // }
+    if (!number) {
+      setError(() => ({ type: "number", message: "Field cant be empty" }));
+      return;
+    }
 
-    // if (!Number(number)) {
-    //   setError(() => ({
-    //     type: "number",
-    //     message: "Wrong Format, Number only",
-    //   }));
-    //   return;
-    // }
+    if (number.length !== 16) {
+      setError(() => ({
+        type: "number",
+        message: `It shouldnt be ${
+          number.length < 16
+            ? `less than 16 remaining ${16 - number.length}`
+            : `more than 16 remaining ${number.length - 16}`
+        }`,
+      }));
+      return;
+    }
 
-    // if (!month) {
-    //   setError(() => ({
-    //     type: "month",
-    //     message: "Field can't be blank",
-    //   }));
-    //   return;
-    // }
+    if (!Number(number)) {
+      setError(() => ({
+        type: "number",
+        message: "Wrong Format, Number only",
+      }));
+      return;
+    }
 
-    // if (month > 12) {
-    //   setError(() => ({
-    //     type: "month",
-    //     message: "Invalid Month",
-    //   }));
-    // }
+    if (!month || month == 0) {
+      setError(() => ({
+        type: "month",
+        message: "Field can't be blank",
+      }));
+      return;
+    }
 
-    // if (!year) {
-    //   setError(() => ({ type: "year", message: "Field can't be blank" }));
-    //   return;
-    // }
+    if (month > 12) {
+      setError(() => ({
+        type: "month",
+        message: "Invalid Month",
+      }));
+      return;
+    }
 
-    // if (year > 99) {
-    //   setError(() => ({
-    //     type: "year",
-    //     message: "Invalid Year",
-    //   }));
-    // }
+    if (!year) {
+      setError(() => ({ type: "year", message: "Field can't be blank" }));
+      return;
+    }
+
+    if (year > 99) {
+      setError(() => ({
+        type: "year",
+        message: "Invalid Year",
+      }));
+      return;
+    }
 
     if (!cvv) {
       setError(() => ({ type: "cvv", message: "Field cant be empty" }));
+      return;
     }
 
-    if (!cvv || cvv > 999) {
-      return setFormSubmited(false);
+    if (cvv > 999) {
+      setError(() => ({ type: "cvv", message: "Invalid CVV" }));
+      return;
     }
 
     return setFormSubmited(true);

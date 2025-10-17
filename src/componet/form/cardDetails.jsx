@@ -5,7 +5,6 @@ export default function CardDetails({ setCardDetails, error }) {
   const [month, setMonth] = useState(0);
   const [year, setYear] = useState(0);
   const [cvv, setCvv] = useState(0);
-  const [cvvError, setCvvError] = useState({ success: false, message: "" });
   useEffect(() => {
     setCardDetails((prev) => ({
       ...prev,
@@ -34,20 +33,11 @@ export default function CardDetails({ setCardDetails, error }) {
             onChange={(e) => {
               setCvv(e.target.value);
             }}
-            onBlur={() => {
-              if (cvv == "") {
-                return setCvvError(() => ({
-                  success: true,
-                  message: "Can't be empty",
-                }));
-              }
-              setCvvError(() => ({ success: false, message: "" }));
-            }}
           />
         </div>
-        {cvvError.success && (
+        {error.type == "cvv" && (
           <div className="text-[hsl(0,100%,66%)] font-bold text-sm">
-            {cvvError.message}
+            {error.message}
           </div>
         )}
       </div>
