@@ -19,9 +19,11 @@ export default function CardName({ setCardDetails, error }) {
         name="name"
         id="name"
         placeholder="e.g Jane Appleseed"
-        className={`input ${
-          error.type === "name" && "!border-[hsl(0,100%,66%)]"
-        }`}
+        className={`border-2 rounded-xl p-2 px-3 w-full ${
+          error.type === "name"
+            ? "border-[hsl(0,100%,66%)]"
+            : "border-[hsl(270,3%,87%)] focus:ring-[hsl(249,99%,64%)] focus:ring-2"
+        } tracking-widest font-semibold focus:outline-none `}
         onChange={(e) => {
           setName(e.target.value);
         }}
