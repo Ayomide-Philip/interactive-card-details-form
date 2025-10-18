@@ -17,7 +17,11 @@ export default function CardNumber({ setCardDetails, error }) {
         name="number"
         id="number"
         placeholder="e.g 1234567891230000"
-        className={`input`}
+        className={`border-2 rounded-xl p-2 px-3 w-full ${
+          error.type === "number"
+            ? "border-[hsl(0,100%,66%)]"
+            : "border-[hsl(270,3%,87%)] focus:ring-[hsl(249,99%,64%)] focus:ring-2"
+        } tracking-widest font-semibold focus:outline-none `}
         onChange={(e) => {
           setNumber(e.target.value);
         }}
