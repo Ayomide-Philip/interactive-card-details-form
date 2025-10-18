@@ -2,6 +2,7 @@ import { useState } from "react";
 import CardDetails from "./cardDetails";
 import CardNumber from "./cardNumber";
 import CardName from "./userName";
+import ThankYouMessage from "./thankYou";
 
 export default function Form({ setCardDetails, userCardDetails }) {
   const [formSubmited, setFormSubmited] = useState(false);
@@ -100,21 +101,7 @@ export default function Form({ setCardDetails, userCardDetails }) {
           </button>
         </form>
       ) : (
-        <div className="flex flex-col gap-3 w-full">
-          <div className="flex flex-col items-center">
-            <img src="/images/icon-complete.svg" alt="" className="h-15 w-15" />
-            <h1 className="text-3xl text-[hsl(278,68%,11%)] font-[600]">
-              Thank You
-            </h1>
-            <p className="font-light">We have added your card details</p>
-          </div>
-          <button
-            type="button"
-            className="bg-[hsl(278,68%,11%)] p-3 rounded-xl  text-white cursor-pointer"
-          >
-            Continue
-          </button>
-        </div>
+        <ThankYouMessage />
       )}
     </div>
   );

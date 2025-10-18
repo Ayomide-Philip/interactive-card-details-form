@@ -19,7 +19,9 @@ export default function CardName({ setCardDetails, error }) {
         name="name"
         id="name"
         placeholder="e.g Jane Appleseed"
-        className="input"
+        className={`input ${
+          error.type === "name" && "!border-[hsl(0,100%,66%)]"
+        }`}
         onChange={(e) => {
           setName(e.target.value);
         }}
